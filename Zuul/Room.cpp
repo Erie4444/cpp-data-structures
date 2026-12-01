@@ -3,6 +3,7 @@
 #include <unordered_map>
 #include <algorithm>
 #include "Item.h"
+#include "Room.h"
 
 using namespace std;
 
@@ -22,6 +23,7 @@ Room& Room::operator=(const Room& source){
   }
   this -> name = source.name;
   this -> description = source.description;
+  return (*this);
 }
 
 Room::~Room(){}
@@ -43,7 +45,7 @@ void Room::addItem(Item* item){
 }
 
 void Room::removeItem(Item* item){
-  erase(this -> inventory, item);
+  this -> inventory.erase(remove(this -> inventory.begin(), this -> inventory.end(), item), this -> inventory.end());
 }
 
 unordered_map<char, Room*> Room::getValidHallways(){
@@ -61,12 +63,12 @@ unordered_map<char, Room*> Room::getValidHallways(){
   return validDirections;
 }
 
-void removeLock(Item* item){
+void Room::removeLock(Item* item){
   this -> locks.erase(item);
 }
 
-void printRoom(){
-  cout << this -> (*name) << endl;
-  cout << this -> (*description) << endl;
+void Room::printRoom(){
+  cout << this -> name << endl;
+  cout << this -> description << endl;
 }
   
