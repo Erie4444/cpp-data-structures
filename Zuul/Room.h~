@@ -1,0 +1,17 @@
+#ifndef ROOM_H
+#define ROOM_H
+
+#include <unordered_map>
+#include <vector>
+#include "Item.h"
+
+
+class Room{
+ private:
+  char* description;
+  unordered_map<char, Room> rooms;
+  unordered_map<char, Item> locks;
+  vector<Item> inventory;
+}
+
+#endif

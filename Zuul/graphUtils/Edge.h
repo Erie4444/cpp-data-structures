@@ -8,9 +8,9 @@ class Node;
 
 class Edge{
  protected:
-  unordered_map<char, Node> nodes;
+  unordered_map<char*, Node*> nodeMap;
  public:
-  Edge(unordered_map<char, Node> nodes);
+  Edge(unordered_map<char*, Node*> nodeMap);
   Edge(const Edge& source);
   Edge& operator=(const Edge& source);
   friend std::ostream& operator<<(std::ostream& os, const Edge& edge);
