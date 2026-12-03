@@ -2,6 +2,8 @@
 #include "Item.h"
 #include <vector>
 #include <iterator>
+#include <iostream>
+#include <algorithm>
 
 using namespace std;
 
@@ -34,7 +36,7 @@ void Inventory::addItem(Item* item){
 void Inventory::displayInventory(){
   cout << "Inventory:" << endl;
   for (auto it = this -> inventory.begin(); it != this -> inventory.end(); ++it){
-    cout << it -> getName() << ' '
+    cout << (*it) -> getName() << ' ';
   }
   cout << endl;
 }

@@ -1,4 +1,4 @@
-#ifndef INV_H
+ #ifndef INV_H
 #define INV_H
 
 #include "Item.h"
@@ -8,7 +8,7 @@ class Inventory{
  private:
   std::vector<Item*> inventory;
 public:
-  Inventory(vector<Item*> inventory);
+  Inventory(std::vector<Item*> inventory);
   Inventory(const Inventory& source);
   Inventory& operator=(const Inventory& source);
   ~Inventory();

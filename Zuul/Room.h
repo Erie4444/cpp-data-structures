@@ -23,6 +23,7 @@ public:
   void addItem(Item* item);
   void removeItem(Item* item);
   std::unordered_map<char,Room*> getValidHallways();
+  Room* getOtherRoom(char direction);
   void removeLock(Item* item);
   void printRoom();
   

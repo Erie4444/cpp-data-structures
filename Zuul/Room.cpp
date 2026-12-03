@@ -63,6 +63,10 @@ unordered_map<char, Room*> Room::getValidHallways(){
   return validDirections;
 }
 
+Room* Room::getOtherRoom(char direction){
+  return this -> hallways[direction]; 
+}
+
 void Room::removeLock(Item* item){
   this -> locks.erase(item);
 }
