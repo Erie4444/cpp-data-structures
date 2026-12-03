@@ -5,20 +5,22 @@
 
 using namespace std;
 
+void printHallwayOptions(Room* room){
+  for (const auto& [direction, room] : room -> getValidHallways()){
+    cout << direction << ": " << room -> getName() << endl;
+  }
+}
+
+
+
 int main(){
   //Inventory inventory;
+  bool running = true;
   Room* currentRoom;
-  char testName[81] = "test";
-  char testDesc[81] = "This is a test room";
-  char test2Name[81] = "test2";
-  char test2Desc[81] = "This is test2";
-  Room* test = new Room(testName,testDesc);
-  Room* test2 = new Room(test2Name, test2Desc);
-  test -> addHallway('w',test2);
-  test2 -> addHallway('e',test);
-  test -> printRoom();
 
-  delete test;
+  while (running){
+    
+  }
   
   return 0;
 }

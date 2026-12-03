@@ -64,7 +64,13 @@ unordered_map<char, Room*> Room::getValidHallways(){
 }
 
 Room* Room::getOtherRoom(char direction){
-  return this -> hallways[direction]; 
+  for (const auto& [validDirection, room] : this -> getValidHallways()){
+    if (direction == validDirection){
+      return room;
+    }
+  }
+  return nullptr;
+		   
 }
 
 void Room::removeLock(Item* item){
