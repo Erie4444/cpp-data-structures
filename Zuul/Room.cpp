@@ -7,7 +7,7 @@
 
 using namespace std;
 
-Room::Room(char* name, char* description){
+Room::Room(const char* name, const char* description){
   this -> name = name;
   this -> description = description;
 }
@@ -28,7 +28,7 @@ Room& Room::operator=(const Room& source){
 
 Room::~Room(){}
 
-char* Room::getName(){
+const char* Room::getName(){
   return this -> name;
 }
 
@@ -73,8 +73,8 @@ Room* Room::getOtherRoom(char direction){
 		   
 }
 
-void Room::removeLock(Item* item){
-  this -> locks.erase(item);
+int Room::removeLock(Item* item){
+  return this -> locks.erase(item);
 }
 
 void Room::printRoom(){

@@ -25,8 +25,17 @@ Inventory& Inventory::operator=(const Inventory& source){
 
 Inventory::~Inventory(){}
 
-void Inventory::removeItem(Item* item){
-  this -> inventory.erase(remove(this -> inventory.begin(), this -> inventory.end(), item), this -> inventory.end());
+Item* Inventory::getItem(const char name){
+  for (auto it = this -> inventory.begin(); it != this -> inventory.end(); ++it){
+    if (!strcmp((*it) -> getName(), name)){
+      return (*it);
+    }
+  }
+  return nullptr;
+}
+
+int Inventory::removeItem(Item* item){
+  return this -> inventory.erase(remove(this -> inventory.begin(), this -> inventory.end(), item), this -> inventory.end());
 }
 
 void Inventory::addItem(Item* item){

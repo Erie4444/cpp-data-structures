@@ -12,9 +12,10 @@ public:
   Inventory(const Inventory& source);
   Inventory& operator=(const Inventory& source);
   ~Inventory();
-  void removeItem(Item* item);
+  int removeItem(Item* item);
   void addItem(Item* item);
   void displayInventory();
+  Item* getItem(const char name);
 };
 
 #endif

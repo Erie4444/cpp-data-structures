@@ -4,7 +4,7 @@
 
 using namespace std;
 
-Item::Item(char* name, char* description){
+Item::Item(const char* name, const char* description){
   this -> name = name;
   this -> description = description;
 }
@@ -25,11 +25,11 @@ Item& Item::operator=(const Item& source){
 
 Item::~Item(){}
 
-char* Item::getName(){
+const char* Item::getName(){
   return this -> name;
 }
 
-char* Item::getDescription(){
+const char* Item::getDescription(){
   return this -> description;
 }
   
