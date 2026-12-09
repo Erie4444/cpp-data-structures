@@ -12,10 +12,10 @@ public:
   Inventory(const Inventory& source);
   Inventory& operator=(const Inventory& source);
   ~Inventory();
-  int removeItem(Item* item);
+  std::vector<Item*>::iterator removeItem(Item* item);
   void addItem(Item* item);
   void displayInventory();
-  Item* getItem(const char name);
+  Item* getItem(char* name);
 };
 
 #endif

@@ -3,6 +3,7 @@
 #include <vector>
 #include <iterator>
 #include <iostream>
+#include <cstring>
 #include <algorithm>
 
 using namespace std;
@@ -25,7 +26,7 @@ Inventory& Inventory::operator=(const Inventory& source){
 
 Inventory::~Inventory(){}
 
-Item* Inventory::getItem(const char name){
+Item* Inventory::getItem(char* name){
   for (auto it = this -> inventory.begin(); it != this -> inventory.end(); ++it){
     if (!strcmp((*it) -> getName(), name)){
       return (*it);
@@ -34,7 +35,7 @@ Item* Inventory::getItem(const char name){
   return nullptr;
 }
 
-int Inventory::removeItem(Item* item){
+vector<Item*>::iterator Inventory::removeItem(Item* item){
   return this -> inventory.erase(remove(this -> inventory.begin(), this -> inventory.end(), item), this -> inventory.end());
 }
 

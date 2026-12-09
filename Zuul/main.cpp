@@ -21,6 +21,9 @@ int main(){
   Item* workLetter = new Item("Letter","Hello,\n    Clean up 7 bodies around the ship\n    Throw the 7 bodies down the trash chute    \nFind and take the 3 weapons around the ship");
   
   Inventory* inventory = new Inventory(vector<Item*>{workLetter});
+
+  Room* admin = new Room("Admin","Admin desc");
+  currentRoom = admin;
   
   char quitCommand[5] = "quit";
   char goCommand[3] = "go";
@@ -58,10 +61,17 @@ int main(){
       inventory -> displayInventory();
     }
     else if (!strcmp(primaryCommand,useCommand)){
-      cin << secondaryCommand;
-      usedItem = getItem(secondaryCommand);
+      cin >> secondaryCommand;
+      usedItem = inventory -> getItem(secondaryCommand);
       if (usedItem){
-	
+	if (currentRoom -> removeLock(usedItem)){
+	  inventory -> removeItem(usedItem);
+	}
+	else {
+	  cout << "Can't use item!" << endl;
+	}
+      } else{
+	cout << "Item doesn't exist!" << endl;
       }
     }
   }
