@@ -1,0 +1,15 @@
+#ifndef STUDENT_H
+#define STUDENT_H
+
+class Student{
+ private:
+  char name[81];
+  int id;
+ public:
+  Student(char name[81],int id);
+  ~Student();
+  char* getName();
+  int getID();
+}
+
+#endif
