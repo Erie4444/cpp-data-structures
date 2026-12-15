@@ -1,0 +1,14 @@
+#ifndef NODE_H
+#define NODE_H
+
+#include "Student.h"
+
+class Node{
+ private:
+  Stduent* student;
+  Node* nextNode;
+ public:
+  Node(Student* student);
+}
+
+#endif

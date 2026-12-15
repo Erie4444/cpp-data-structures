@@ -1,0 +1,31 @@
+#include "Node.h"
+#include "Student.h"
+
+using namespace std;
+
+int main(){
+  char student1[5] = "Eric";
+  char student2[7] = "Thilan";
+  char student3[8] = "Matthew";
+  char student4[6] = "Kenji";
+  char iterationMsg[10] = "Iteration";
+  char insertionMsg[10] = "Insertion";
+  char deletionMsg[9] = "Deletion";
+  Node* node1 = new Node(new Student(student1,466504));
+  Node* node2 = new Node(new Student(student2,466481));
+  Node* node3 = new Node(new Student(student3,0));
+  Node* node4 = new Node(new Student(student4,1));
+
+  node1 -> setNext(node2);
+  node2 -> setNext(node3);
+  node3 -> setNext(node4);
+  
+  Node* currentNode = node1;
+
+
+  cout << iterationMsg << endl;
+  while (currentNode -> getNext()){
+    cout << currentNode -> getStudent() -> getName() << ": " << currentNode -> getStudent() -> getID() << endl;
+  }
+  return 0;
+}
