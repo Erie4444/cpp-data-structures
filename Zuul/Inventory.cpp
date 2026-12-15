@@ -26,7 +26,7 @@ Inventory& Inventory::operator=(const Inventory& source){
 
 Inventory::~Inventory(){}
 
-Item* Inventory::getItem(char* name){
+Item* Inventory::getItem(const char* name){
   for (auto it = this -> inventory.begin(); it != this -> inventory.end(); ++it){
     if (!strcmp((*it) -> getName(), name)){
       return (*it);

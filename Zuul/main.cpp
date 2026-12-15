@@ -1,5 +1,7 @@
 #include <iostream>
 #include <cstring>
+#include <algorithm>
+#include <limits>
 #include "Item.h"
 #include "Inventory.h"
 #include "Room.h"
@@ -18,25 +20,23 @@ int main(){
   bool running = true;
   Room* currentRoom;
 
-  Item* workLetter = new Item("Letter","Hello,\n    Clean up 7 bodies around the ship\n    Throw the 7 bodies down the trash chute    \nFind and take the 2 weapons around the ship");
+  Item* workLetter = new Item("Letter","Hello,\n    Clean up 7 bodies around the ship\n    Throw the 7 bodies down the trash chute\n   Thank you\n    Recruit");
 
-  Item* blueBody = new Item("Blue Body", "snapped");
+  Item* blueBody = new Item("BlueBody", "snapped");
 
-  Item* greenBody = new Item("Green Body", "shot");
+  Item* greenBody = new Item("GreenBody", "shot");
 
-  Item* whiteBody = new Item("White Body", "vaporized");
+  Item* whiteBody = new Item("WhiteBody", "vaporized");
   
-  Item* brownBody = new Item("Brown Body", "stabbed");
+  Item* brownBody = new Item("BrownBody", "stabbed");
 
-  Item* yellowBody = new Item("Yellow Body", "decayed");
+  Item* yellowBody = new Item("YellowBody", "decayed");
 
-  Item* cyanBody = new Item("Cyan Body", "electrocuted");
+  Item* cyanBody = new Item("CyanBody", "electrocuted");
 
-  Item* pinkBody = new Item("Pink Body", "frozen");
-
-  Item* knife = new Item("Knife", "Bloody");
-
-  Item* gun = new Item("Gun", "Smokey");
+  Item* pinkBody = new Item("PinkBody", "frozen");
+  
+  vector<Item*> bodies = {blueBody, greenBody, whiteBody, brownBody, yellowBody, cyanBody, pinkBody};
 
   Item* spaceSuit = new Item("Spacesuit", "very cool");
 
@@ -53,8 +53,9 @@ int main(){
   Room* storageW = new Room("West Storage", "West Storage desc");
   Room* storageE = new Room("East Storage", "East Storage desc");
   storageE -> addCommand("trashChute");
-
+  
   Room* electrical = new Room("Electrical", "Electrical desc");
+  electrical -> addItem(yellowBody);
   
   Room* comms = new Room("Communications", "Communications desc");
 
@@ -67,7 +68,8 @@ int main(){
   Room* weapons = new Room("Weapons", "Weapons desc");
 
   Room* medbay = new Room("Medbay", "Medbay desc");
-
+  medbay -> addItem(spaceSuit);
+  
   Room* upperEngine = new Room("Upper Engine", "Upper Engine desc");
 
   Room* lowerEngine = new Room("Lower Engine", "Lower Engine desc");
@@ -79,6 +81,8 @@ int main(){
   Room* lowerReactor = new Room("Lower Reactor", "Lower Reactor desc");
 
   Room* space = new Room("Outerspace","Very cold");
+  space -> addItem(pinkBody);
+
   
   currentRoom = admin;
 
@@ -138,7 +142,8 @@ int main(){
 
   storageE -> addHallway('s',space);
   space -> addHallway('n',storageE);
-
+  storageE -> addLock(spaceSuit,'s');
+ 
   comms -> addHallway('n', shields);
   shields -> addHallway('w', comms);
 
@@ -176,13 +181,14 @@ int main(){
   char secondaryCommand[81] = "";
   Item* usedItem;
   Room* desiredRoom;
+  int ejectedBodyCount = 0;
   
   cout << "Welcome to Zuul!\ntype 'help' for commands" << endl;
   while (running){
-    cout << endl;
-    //getting user input
-    currentRoom -> printRoom();
-    
+    if (ejectedBodyCount == 2){
+      running = false;
+      cout << "congratulations! You win!";
+    }
     cout << promptMsg;
     cin >> primaryCommand;
     //quit command
@@ -190,12 +196,31 @@ int main(){
       running = false;
     }
     //help command
-    if (!strcmp(primaryCommand, helpCommand)){
-      cout << "Commands: \nquit - quits out of Zuul\ninventory - displays the inventory\nuse <item> - uses an item in your inventory\ngo <direction> - travels to a room connected to your current room" << endl;
+    else if (!strcmp(primaryCommand, helpCommand)){
+      cout << "Commands: \nquit - quits out of Zuul\ninventory - displays the inventory\nuse <item> - uses an item in your inventory\ngo <direction> - travels to a room connected to your current room\ntake <item> - takes an item from the current room\nview - displays information about current room and statuses\nuse <action> - executes a room-specific action" << endl;
+    }
+    //view command
+    else if (!strcmp(primaryCommand, viewCommand)){
+      cout << "================" << endl;
+      cout << "Ejected Bodies: " << ejectedBodyCount << endl;
+      //getting user input
+      currentRoom -> printRoom();
     }
     //inventory command
     else if (!strcmp(primaryCommand, inventoryCommand)){
       inventory -> displayInventory();
+    }
+    //take item command
+    else if (!strcmp(primaryCommand, takeCommand)){
+      cin >> secondaryCommand;
+      usedItem = currentRoom -> getItem(secondaryCommand);
+      if (usedItem){
+	inventory -> addItem(usedItem);
+	currentRoom -> removeItem(usedItem);
+	cout << "taken " << usedItem -> getName() << endl;
+      } else{
+	cout << "Item doesn't exist!";
+      }
     }
     //use item command
     else if (!strcmp(primaryCommand,useCommand)){
@@ -204,16 +229,24 @@ int main(){
       if (usedItem){
 	if (currentRoom -> removeLock(usedItem)){
 	  inventory -> removeItem(usedItem);
+	  cout << "used " << usedItem -> getName() << endl;
 	} else if (usedItem == workLetter){
 	  cout << workLetter -> getDescription();
 	}
 	else {
 	  cout << "Can't use item!" << endl;
 	}
-      }else if (find(currentRoom->getCustomCommands().begin(), currentRoom -> getCustomCommands.end(), secondaryCommand) != currentRoom.getCustomCommands().end()){
-	
-      }
-    }else{
+      }else if (find(currentRoom->getCustomCommands().begin(), currentRoom -> getCustomCommands().end(), static_cast<const char*>(secondaryCommand)) != currentRoom -> getCustomCommands().end()){
+	if (!strcmp(secondaryCommand,"trashChute")){
+	  for (Item* body : bodies){
+	    if (inventory -> getItem(body -> getName())){
+	      inventory -> removeItem(body);
+	      ejectedBodyCount++;
+	    }
+	  }
+	  cout << "Ejected Bodies: " << ejectedBodyCount << endl;
+	}
+      }else{
 	cout << "Item doesn't exist!" << endl;
       }
     }
@@ -222,10 +255,12 @@ int main(){
       cin >> secondaryCommand;
       if (currentRoom -> getOtherRoom(secondaryCommand[0])){
 	currentRoom = currentRoom -> getOtherRoom(secondaryCommand[0]);
+	currentRoom -> printRoom();
       } else{
 	cout << "Direction Invalid" << endl;
       }
     }
+    cin.ignore(numeric_limits<std::streamsize>::max(),'\n');
   }
   
   return 0;

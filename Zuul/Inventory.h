@@ -15,7 +15,7 @@ public:
   std::vector<Item*>::iterator removeItem(Item* item);
   void addItem(Item* item);
   void displayInventory();
-  Item* getItem(char* name);
+  Item* getItem(const char* name);
 };
 
 #endif

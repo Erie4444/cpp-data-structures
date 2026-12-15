@@ -29,6 +29,7 @@ public:
   Room* getOtherRoom(char direction);
   int removeLock(Item* item);
   void printRoom();
+  Item* getItem(const char* itemName);
   
 };
 

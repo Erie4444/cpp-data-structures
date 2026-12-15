@@ -2,6 +2,7 @@
 #include <vector>
 #include <unordered_map>
 #include <algorithm>
+#include <cstring>
 #include "Item.h"
 #include "Room.h"
 
@@ -48,6 +49,15 @@ void Room::removeItem(Item* item){
   this -> inventory.erase(remove(this -> inventory.begin(), this -> inventory.end(), item), this -> inventory.end());
 }
 
+Item* Room::getItem(const char* itemName){
+  for (Item* item : this -> inventory){
+    if (!strcmp(itemName,item -> getName())){
+      return item;
+    }
+  }
+  return nullptr;
+}
+
 unordered_map<char, Room*> Room::getValidHallways(){
   vector<char> lockedDirections;
   unordered_map<char, Room*> validDirections;
@@ -80,6 +90,16 @@ int Room::removeLock(Item* item){
 void Room::printRoom(){
   cout << this -> name << endl;
   cout << this -> description << endl;
+  cout << "items:" << endl;
+  for (Item* item : this -> inventory){
+    cout << item -> getName() << endl;
+  }
+  cout << endl;
+  cout << "actions:" << endl;
+  for (const char* action : this -> customCommands){
+    cout << action << endl;
+  }
+  cout << endl;
   cout << "directions:" << endl;
   for (const auto& [key, value] : this -> getValidHallways()){
     cout << key << ": " << value -> getName() << endl;
