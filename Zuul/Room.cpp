@@ -85,4 +85,11 @@ void Room::printRoom(){
     cout << key << ": " << value -> getName() << endl;
   }
 }
-  
+
+void Room::addCommand(const char* command){
+  this -> customCommands.push_back(command);
+}
+
+vector<const char*> Room::getCustomCommands(){
+  return this -> customCommands;
+}

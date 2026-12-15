@@ -18,14 +18,28 @@ int main(){
   bool running = true;
   Room* currentRoom;
 
-  Item* workLetter = new Item("Letter","Hello,\n    Clean up 7 bodies around the ship\n    Throw the 7 bodies down the trash chute    \nFind and take the 3 weapons around the ship");
+  Item* workLetter = new Item("Letter","Hello,\n    Clean up 7 bodies around the ship\n    Throw the 7 bodies down the trash chute    \nFind and take the 2 weapons around the ship");
 
-  Item* blueBody = new Item("Blue Body", "impaled");
+  Item* blueBody = new Item("Blue Body", "snapped");
 
   Item* greenBody = new Item("Green Body", "shot");
 
   Item* whiteBody = new Item("White Body", "vaporized");
   
+  Item* brownBody = new Item("Brown Body", "stabbed");
+
+  Item* yellowBody = new Item("Yellow Body", "decayed");
+
+  Item* cyanBody = new Item("Cyan Body", "electrocuted");
+
+  Item* pinkBody = new Item("Pink Body", "frozen");
+
+  Item* knife = new Item("Knife", "Bloody");
+
+  Item* gun = new Item("Gun", "Smokey");
+
+  Item* spaceSuit = new Item("Spacesuit", "very cool");
+
   Inventory* inventory = new Inventory(vector<Item*>{workLetter});
 
   //cafeteria
@@ -38,6 +52,7 @@ int main(){
   Room* storageN = new Room("North Storage", "North Storage desc");
   Room* storageW = new Room("West Storage", "West Storage desc");
   Room* storageE = new Room("East Storage", "East Storage desc");
+  storageE -> addCommand("trashChute");
 
   Room* electrical = new Room("Electrical", "Electrical desc");
   
@@ -62,6 +77,8 @@ int main(){
   Room* upperReactor = new Room("Upper Reactor", "Upper Reactor desc");
   Room* midReactor = new Room("Middle Reactor" ,"Middle Reactor desc");
   Room* lowerReactor = new Room("Lower Reactor", "Lower Reactor desc");
+
+  Room* space = new Room("Outerspace","Very cold");
   
   currentRoom = admin;
 
@@ -118,6 +135,9 @@ int main(){
 
   storageE -> addHallway('e', comms);
   comms -> addHallway('w', storageE);
+
+  storageE -> addHallway('s',space);
+  space -> addHallway('n',storageE);
 
   comms -> addHallway('n', shields);
   shields -> addHallway('w', comms);
@@ -190,7 +210,10 @@ int main(){
 	else {
 	  cout << "Can't use item!" << endl;
 	}
-      } else{
+      }else if (find(currentRoom->getCustomCommands().begin(), currentRoom -> getCustomCommands.end(), secondaryCommand) != currentRoom.getCustomCommands().end()){
+	
+      }
+    }else{
 	cout << "Item doesn't exist!" << endl;
       }
     }
