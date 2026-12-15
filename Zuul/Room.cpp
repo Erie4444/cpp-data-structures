@@ -80,5 +80,9 @@ int Room::removeLock(Item* item){
 void Room::printRoom(){
   cout << this -> name << endl;
   cout << this -> description << endl;
+  cout << "directions:" << endl;
+  for (const auto& [key, value] : this -> getValidHallways()){
+    cout << key << ": " << value -> getName() << endl;
+  }
 }
   

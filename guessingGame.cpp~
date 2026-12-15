@@ -1,0 +1,30 @@
+#include <iostream>
+
+using namespace std;
+
+int main(){
+  int targetNum = 0;
+  int currentGuess = 0;
+  int guesses = 0;
+  char userInput = 'y';
+  char prompt[40] = "Guess (0-100): ":
+  srand(time(NULL));
+
+  do{
+    guesses = 0;
+    targetNum = rand()%101;
+
+    do{
+      cout << prompt;
+      cin >> currentGuess;
+      guesses++;
+    }while(currentGuess != targetNum);
+
+    prompt[40] = "You guessed it! Guesses: ";
+    cout << prompt << guesses << endl;
+    prompt[40] = "Continue Playing? (y/n)";
+    cout << prompt;
+    cin >> userInput;
+  }while(userInput == 'y');
+  return 0;
+}
