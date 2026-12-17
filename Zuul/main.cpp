@@ -38,32 +38,35 @@ int main(){
   
   vector<Item*> bodies = {blueBody, greenBody, whiteBody, brownBody, yellowBody, cyanBody, pinkBody};
 
-  Item* spaceSuit = new Item("Spacesuit", "very cool");
+  Item* spaceSuit = new Item("Spacesuit", "An ordinary spacesuit that perfectly fits you");
 
   Inventory* inventory = new Inventory(vector<Item*>{workLetter});
 
   //cafeteria
   Room* cafeW = new Room("West Cafeteria", "West Cafeteria desc");
-  Room* cafeS = new Room("South Cafeteria", "South Cafeteria desc");
+  Room* cafeS = new Room("South Cafeteria", "You see the stains of pizza grease and sauces dotting the tables");
   Room* cafeE = new Room("East Cafeteria", "East Cafeteria desc");
+  cafeW -> addItem(yellowBody);
   
   Room* admin = new Room("Admin","Admin desc");
 
   Room* storageN = new Room("North Storage", "North Storage desc");
   Room* storageW = new Room("West Storage", "West Storage desc");
-  Room* storageE = new Room("East Storage", "East Storage desc");
+  Room* storageE = new Room("East Storage", "Trash chute ");
   storageE -> addCommand("trashChute");
   
-  Room* electrical = new Room("Electrical", "Electrical desc");
-  electrical -> addItem(yellowBody);
+  Room* electrical = new Room("Electrical", "You hear the crackling of partially fixed wiring and smell the stench of burning");
+  electrical -> addItem(cyanBody);
   
-  Room* comms = new Room("Communications", "Communications desc");
+  Room* comms = new Room("Communications", "All you hear is radio static");
 
-  Room* shields = new Room("Shields", "Shields desc");
+  Room* shields = new Room("Shields", "The panel showing the diagnostics of the ship shields are at an all-time low");
 
-  Room* nav = new Room("Navigation", "Navigation desc");
-
+  Room* nav = new Room("Navigation", "You see the emtpy seat where the captain of the ship would sit");
+  nav -> addItem (brownBody);
+  
   Room* o2 = new Room("O2", "O2 desc");
+  o2 -> addItem(greenBody);
 
   Room* weapons = new Room("Weapons", "Weapons desc");
 
@@ -73,13 +76,15 @@ int main(){
   Room* upperEngine = new Room("Upper Engine", "Upper Engine desc");
 
   Room* lowerEngine = new Room("Lower Engine", "Lower Engine desc");
-
+  lowerEngine -> addItem(blueBody);
+  
   Room* security = new Room("Security", "Security desc");
 
   Room* upperReactor = new Room("Upper Reactor", "Upper Reactor desc");
   Room* midReactor = new Room("Middle Reactor" ,"Middle Reactor desc");
   Room* lowerReactor = new Room("Lower Reactor", "Lower Reactor desc");
-
+  lowerReactor -> addItem(whiteBody);
+  
   Room* space = new Room("Outerspace","Very cold");
   space -> addItem(pinkBody);
 
@@ -185,12 +190,14 @@ int main(){
   
   cout << "Welcome to Zuul!\ntype 'help' for commands" << endl;
   while (running){
-    if (ejectedBodyCount == 2){
+    if (ejectedBodyCount == 7){
       running = false;
-      cout << "congratulations! You win!";
+      cout << "congratulations! You win!" << endl;
     }
-    cout << promptMsg;
-    cin >> primaryCommand;
+    if (running){
+      cout << promptMsg;
+      cin >> primaryCommand;
+    }
     //quit command
     if (!strcmp(primaryCommand, quitCommand)){
       running = false;
@@ -219,7 +226,7 @@ int main(){
 	currentRoom -> removeItem(usedItem);
 	cout << "taken " << usedItem -> getName() << endl;
       } else{
-	cout << "Item doesn't exist!";
+	cout << "Item doesn't exist!" << endl;
       }
     }
     //use item command
